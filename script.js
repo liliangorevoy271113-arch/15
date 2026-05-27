@@ -90,11 +90,13 @@ function createCollectible() {
   const color = collectibleColors[Math.floor(Math.random() * collectibleColors.length)];
   const material = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.2 });
   const mesh = new THREE.Mesh(geometry, material);
-  const radius = 72;
-  const angle = Math.random() * Math.PI * 2;
-  mesh.position.set(Math.cos(angle) * (radius * 0.68 + Math.random() * 12), 1.2, Math.sin(angle) * (radius * 0.68 + Math.random() * 12));
+  mesh.position.set(
+    (Math.random() - 0.5) * 152,
+    1.2,
+    (Math.random() - 0.5) * 152
+  );
   mesh.userData.points = 10 + Math.floor(Math.random() * 16);
-  mesh.userData.speed = 0.003 + Math.random() * 0.004;
+  mesh.userData.speed = 0.0008 + Math.random() * 0.0012;
   mesh.castShadow = true;
   collectibleGroup.add(mesh);
 }
@@ -198,6 +200,8 @@ function collectIfClose(item) {
   if (distance < 3.4) {
     state.score += item.userData.points;
     state.collected += 1;
+    player.scale.multiplyScalar(1.06);
+    glow.scale.multiplyScalar(1.06);
     if (state.collected % 6 === 0) {
       player.material.color.offsetHSL(0.03, 0.04, 0.02);
       glow.material.opacity = Math.min(0.34, glow.material.opacity + 0.01);
@@ -210,12 +214,8 @@ function collectIfClose(item) {
 
 function animateCollectible(object, elapsed) {
   object.position.y = 1.2 + Math.sin(elapsed * 2 + object.id) * 0.18;
-  const x = object.position.x;
-  const z = object.position.z;
-  const angle = Math.atan2(z, x) + object.userData.speed * 60;
-  const radius = Math.sqrt(x * x + z * z);
-  object.position.x = Math.cos(angle) * radius;
-  object.position.z = Math.sin(angle) * radius;
+  object.rotation.x += 0.005;
+  object.rotation.z += 0.003;
 }
 
 let lastTime = performance.now();

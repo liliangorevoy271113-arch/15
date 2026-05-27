@@ -46,8 +46,25 @@
 
 
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r150/three.min.js"></script>
-  <script src="script.js"></script>
+  <script>
+    function startThreeGame() {
+      if (typeof THREE !== 'undefined') {
+        const gameScript = document.createElement('script');
+        gameScript.src = 'script.js';
+        document.body.appendChild(gameScript);
+        return;
+      }
+      if (!window._threeFallbackTried) {
+        window._threeFallbackTried = true;
+        const fallback = document.createElement('script');
+        fallback.src = 'https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js';
+        fallback.onload = startThreeGame;
+        fallback.onerror = () => alert('לא הצלחנו לטעון את Three.js. בדוק את חיבור האינטרנט או השתמש בקובץ מקומי.');
+        document.head.appendChild(fallback);
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r150/three.min.js" onload="startThreeGame()" onerror="startThreeGame()"></script>
 </body>
 </html>
 
