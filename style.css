@@ -1,0 +1,165 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #0e1a44 0%, #02050d 55%, #02050d 100%);
+  color: #f6f8ff;
+}
+
+#game-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  gap: 12px;
+  width: min(320px, calc(100vw - 40px));
+  padding: 18px;
+  background: rgba(3, 9, 23, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+
+#hud h1 {
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: #d8e8ff;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.status-row span {
+  color: #cbd8ff;
+}
+
+#controls {
+  display: grid;
+  gap: 8px;
+  padding: 10px 0 4px;
+  font-size: 0.93rem;
+  line-height: 1.4;
+  color: #c3d2ff;
+}
+
+#status-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #eff7ff;
+  font-weight: 600;
+}
+
+#start-btn {
+  border: none;
+  background: linear-gradient(135deg, #6f9cff, #3d5ef4);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#start-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 30px rgba(64, 120, 255, 0.22);
+}
+
+#start-btn:active {
+  transform: translateY(0);
+}
+
+#game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(1, 6, 18, 0.74);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#game-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#game-overlay .overlay-card {
+  width: min(420px, calc(100vw - 40px));
+  padding: 30px;
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(6, 15, 44, 0.96);
+  border: 1px solid rgba(141, 178, 255, 0.12);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+#game-overlay h2 {
+  margin-bottom: 18px;
+  font-size: 1.7rem;
+  color: #eef7ff;
+}
+
+#game-overlay p {
+  color: #c7d6f8;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+#game-overlay button {
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  padding: 14px 0;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6bffb3, #2fe3d8);
+  color: #06263b;
+}
+
+#game-overlay .score-big {
+  font-size: 2.6rem;
+  margin: 0.8rem 0;
+  color: #d4f5ff;
+}
+
+@media (max-width: 640px) {
+  #hud {
+    top: 16px;
+    left: 16px;
+  }
+
+  #game-overlay .overlay-card {
+    padding: 22px;
+  }
+}

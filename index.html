@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>משחק עיגול תלת מימדי</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root"></div>
+
+  <section id="hud">
+    <h1>משחק עיגול תלת מימדי</h1>
+    <div class="status-row">
+      <span>ניקוד</span>
+      <span id="score-value">000</span>
+    </div>
+    <div class="status-row">
+      <span>כדורים נאספו</span>
+      <span id="collected-value">0</span>
+    </div>
+    <div class="status-row">
+      <span>זמן</span>
+      <span id="timer-value">90s</span>
+    </div>
+    <div id="controls">
+      <strong>שליטה</strong>
+      <span>W / A / S / D או חצים להזזה</span>
+      <span>איסוף כדורים קטנים לפני שהזמן נגמר</span>
+    </div>
+    <div id="status-bar">
+      <div class="badge" id="status-text">הקש על התחלה כדי לצאת לדרך</div>
+      <button id="start-btn">התחל</button>
+    </div>
+  </section>
+
+  <div id="game-overlay" class="visible" aria-live="polite">
+    <div class="overlay-card">
+      <h2 id="overlay-title">ברוכים הבאים</h2>
+      <p>רוץ בין כדורים זוהרים, אסוף אותם במהירות ותשבור שיאים! המשחק מתחיל כשאתה מוכן.</p>
+      <div class="score-big" id="final-score">0 נקודות</div>
+      <button id="retry-btn">התחל</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r150/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
